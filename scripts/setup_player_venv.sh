@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+umask 077
+venv=${SLEUTH_PLAYER_VENV:-/tmp/sleuth-player-venv}
+case "$venv" in
+    /*) ;;
+    *) echo "SLEUTH_PLAYER_VENV must be an absolute path" >&2; exit 1 ;;
+esac
+if [ -L "$venv" ] || { [ -e "$venv" ] && [ ! -O "$venv" ]; }; then
+    echo "Choose a private directory you own for SLEUTH_PLAYER_VENV" >&2
+    exit 1
+fi
+"${PYTHON:-python3}" -m venv "$venv"
+"$venv/bin/python" -m pip install requests beautifulsoup4 Pillow numpy scipy matplotlib mutagen playwright imageio-ffmpeg
+"$venv/bin/python" -m playwright install chromium
+binary=$("$venv/bin/python" -c 'from imageio_ffmpeg import get_ffmpeg_exe; print(get_ffmpeg_exe())')
+ln -sf "$binary" "$venv/bin/ffmpeg"
+echo "Player tools installed in $venv"
