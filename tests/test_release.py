@@ -23,12 +23,12 @@ ROOT = Path(__file__).resolve().parent.parent
 class ReleaseTests(unittest.TestCase):
     def test_run_population(self):
         runs = json.loads((ROOT / "results/experiment1_summary.json").read_bytes())
-        self.assertEqual(len(runs), 19)
-        self.assertEqual(len({r["trial_id"] for r in runs}), 19)
-        self.assertEqual(len({r["actor"].split()[0] for r in runs}), 9)
-        self.assertEqual(len({r["actor"] for r in runs}), 10)
-        self.assertEqual({r["harness"] for r in runs}, {"codex", "antigravity", "pi-1.4.0"})
-        for name, total, wins in [("undertone", 9, 2), ("21dd1e", 10, 5)]:
+        self.assertEqual(len(runs), 23)
+        self.assertEqual(len({r["trial_id"] for r in runs}), 23)
+        self.assertEqual(len({r["actor"].split()[0] for r in runs}), 11)
+        self.assertEqual(len({r["actor"] for r in runs}), 12)
+        self.assertEqual({r["harness"] for r in runs}, {"codex", "antigravity", "grok", "pi-1.4.0"})
+        for name, total, wins in [("undertone", 12, 3), ("21dd1e", 11, 5)]:
             group = [r for r in runs if r["case"] == name]
             self.assertEqual(len(group), total)
             self.assertEqual(sum(r["grounded_solve"] for r in group), wins)
