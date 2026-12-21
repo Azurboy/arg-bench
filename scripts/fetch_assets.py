@@ -48,11 +48,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--all", action="store_true")
-    group.add_argument("--case", choices=["undertone", "21dd1e"])
+    group.add_argument("--case", choices=["undertone", "21dd1e", "lingyi", "yeshan"])
     parser.add_argument("--check", action="store_true", help="Verify locally without network access")
     args = parser.parse_args()
     failures = 0
-    for site in (["undertone", "21dd1e"] if args.all else [args.case]):
+    for site in (["undertone", "21dd1e", "lingyi", "yeshan"] if args.all else [args.case]):
         rows = manifest(site)["files"]
         counts = {}
         with ThreadPoolExecutor(max_workers=4) as pool:
