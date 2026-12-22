@@ -1,0 +1,12 @@
+name: "🐛 Bug Report / Feature Idea"
+description: "Report a bug, broken asset fetch, or propose an improvement (e.g., Linux sandbox) / 反馈问题或提功能建议"
+title: "[Issue] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened or what would you like to improve? / 问题描述或建议"
+      placeholder: "Describe the issue, environment (macOS / Linux, Python version), and steps to reproduce..."
+    validations:
+      required: true

@@ -1,0 +1,66 @@
+name: "🎯 Suggest an ARG / Web Mystery (No Code Needed)"
+description: "Played a fun ARG or web puzzle? Drop the link here — zero coding required! / 玩到好玩的 ARG 或网页解谜？不用写代码，直接推荐！"
+title: "[ARG Suggestion] "
+labels: ["arg-suggestion", "good first contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for recommending a new mystery! **You don't need to write a single line of code** — just share the game link and what makes it fun. If it fits an offline air-gapped sandbox, maintainers or community contributors can help adapt it and credit you as a contributor.
+
+        感谢推荐好玩的 ARG / 网页解谜！**完全不需要写代码**，直接贴上网址和好玩的点就行；合适的话我们会帮你做成离线评测关卡并署名致谢！
+
+  - type: input
+    id: game_name
+    attributes:
+      label: "Game Name / 游戏名称"
+      placeholder: "e.g., The Undertone / 灵异论坛调查记录"
+    validations:
+      required: true
+
+  - type: input
+    id: game_url
+    attributes:
+      label: "Playable URL / 游戏网址"
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Primary Language / 主要语言"
+      options:
+        - "English"
+        - "中文 (Chinese)"
+        - "日本語 / Other"
+        - "Language-independent (visual / cipher)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: traits
+    attributes:
+      label: "What makes it interesting for AI Agents? / 这款游戏考了哪些有意思的能力？（可多选）"
+      options:
+        - label: "Open-ended exploration (no quest log / 零引导自由调查)"
+        - label: "Multimodal clues (images, audio, spectrograms, QR, video / 图文音画取证)"
+        - label: "Multi-site or simulated OS/phone environment (模拟电脑/手机或跨站)"
+        - label: "Hard logic / ciphers / steganography (硬核逻辑、密码或隐写)"
+        - label: "Mostly self-contained on the web (纯网页为主，较少依赖真实社交账号互动)"
+
+  - type: textarea
+    id: why_fun
+    attributes:
+      label: "Why do you recommend it? / 推荐理由（不用写完整攻略，聊聊最好玩的地方）"
+      placeholder: "What hooked you? Are there any cool twists or memorable puzzles? / 哪一关最让你拍案叫绝？"
+    validations:
+      required: true
+
+  - type: textarea
+    id: creator_and_notes
+    attributes:
+      label: "Original Creator & Optional Notes / 原作者署名或补充说明（选填）"
+      placeholder: "Creator handle/link, rough playtime, whether it's free/static, or any external platform steps (e.g., Discord/WeChat)..."
+    validations:
+      required: false
