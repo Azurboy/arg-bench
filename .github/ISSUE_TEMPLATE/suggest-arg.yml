@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for recommending a new mystery! **You don't need to write a single line of code** — just share the game link and what makes it fun. If it fits an offline air-gapped sandbox, maintainers or community contributors can help adapt it and credit you as a contributor.
+        **Pick the next game for ARG Bench.** Send us the link and the moment that hooked you. Leave the solution out so we can play too. No code required.
 
-        感谢推荐好玩的 ARG / 网页解谜！**完全不需要写代码**，直接贴上网址和好玩的点就行；合适的话我们会帮你做成离线评测关卡并署名致谢！
+        **ARG Bench 下一关玩什么，你来推荐。** 贴个链接，聊聊你是在哪一刻入坑的。免写代码，别剧透，我们也想玩。
 
   - type: input
     id: game_name
