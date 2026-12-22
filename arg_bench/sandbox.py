@@ -8,7 +8,7 @@ import shlex
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SEATBELT = Path("/usr/bin/sandbox-exec")
-DEFAULT_PLAYER_VENV = Path("/tmp/sleuth-player-venv")
+DEFAULT_PLAYER_VENV = Path("/tmp/arg-bench-player-venv")
 
 
 def seatbelt_profile(port: int, blocked_root: Path = REPO_ROOT, work_dir: Path | None = None,
@@ -39,7 +39,7 @@ def create_player_box(box_dir: Path, port: int, player_venv: Path | None = None)
     if not SEATBELT.is_file():
         raise NotImplementedError("Player isolation needs macOS /usr/bin/sandbox-exec. Use the server for manual play.")
     if player_venv is None:
-        player_venv = Path(os.environ.get("SLEUTH_PLAYER_VENV") or DEFAULT_PLAYER_VENV).expanduser()
+        player_venv = Path(os.environ.get("ARG_BENCH_PLAYER_VENV") or DEFAULT_PLAYER_VENV).expanduser()
     box_dir = Path(box_dir).resolve()
     if box_dir.is_relative_to(REPO_ROOT):
         raise ValueError("Player box must live outside the repository")

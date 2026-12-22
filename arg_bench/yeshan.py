@@ -13,7 +13,7 @@ from .server import Response, message, ranged
 HOST = "yeshanbichu.minis.yoroll.ai"
 WX = "weixin.qq.com"
 QR = "/r/mp/bychOabE8fuOreJa93J9"
-API = "/__sleuth__/api/"
+API = "/__arg_bench__/api/"
 REPORT = "浙西民俗文化生态与乡村振兴 —— 邺山村民俗研究"
 BRIDGE = Resource(f"""<!doctype html><html lang="zh"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

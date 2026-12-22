@@ -2,7 +2,7 @@
 // Only the individual sections used by this page are sent to the player.
 async function act(path, fields = {}) {
     const op = Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
-    const res = await fetch("/__sleuth__/api/" + path, {
+    const res = await fetch("/__arg_bench__/api/" + path, {
         method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({...fields, op})
     });

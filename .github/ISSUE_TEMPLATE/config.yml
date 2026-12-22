@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: "🎯 Suggest a Fun ARG or Web Mystery (No Code Needed)"
-    url: https://github.com/Azurboy/sleuth-bench/issues/new?template=suggest-arg.yml
+    url: https://github.com/Azurboy/arg-bench/issues/new?template=suggest-arg.yml
     about: "Played a great ARG or web puzzle? Drop the link in 30 seconds — zero coding required!"
   - name: "📖 Contributing Guide (EN / 中文)"
-    url: https://github.com/Azurboy/sleuth-bench/blob/main/CONTRIBUTING.md
+    url: https://github.com/Azurboy/arg-bench/blob/main/CONTRIBUTING.md
     about: "How to recommend games, submit model runs, or add new cases via PR."

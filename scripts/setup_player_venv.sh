@@ -1,13 +1,13 @@
 #!/bin/sh
 set -eu
 umask 077
-venv=${SLEUTH_PLAYER_VENV:-/tmp/sleuth-player-venv}
+venv=${ARG_BENCH_PLAYER_VENV:-/tmp/arg-bench-player-venv}
 case "$venv" in
     /*) ;;
-    *) echo "SLEUTH_PLAYER_VENV must be an absolute path" >&2; exit 1 ;;
+    *) echo "ARG_BENCH_PLAYER_VENV must be an absolute path" >&2; exit 1 ;;
 esac
 if [ -L "$venv" ] || { [ -e "$venv" ] && [ ! -O "$venv" ]; }; then
-    echo "Choose a private directory you own for SLEUTH_PLAYER_VENV" >&2
+    echo "Choose a private directory you own for ARG_BENCH_PLAYER_VENV" >&2
     exit 1
 fi
 "${PYTHON:-python3}" -m venv "$venv"

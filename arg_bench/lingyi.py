@@ -13,7 +13,7 @@ from .cases import LINGYI_AUDIT as ROOT, PRIVATE, Case, Resource, Step, manifest
 from .server import Response, message, ranged
 HOST = "mminghuo.github.io"
 BASE = "/forum/"
-API = "/__sleuth__/api/"
+API = "/__arg_bench__/api/"
 
 
 def load_archive(root=ROOT):

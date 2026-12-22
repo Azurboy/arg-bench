@@ -10,7 +10,7 @@ function enter(id, fn) {
     });
 }
 async function api(op, fields = {}) {
-    const res = await fetch('/__sleuth__/api/' + op, {
+    const res = await fetch('/__arg_bench__/api/' + op, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ run, ...fields }),

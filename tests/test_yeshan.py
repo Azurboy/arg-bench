@@ -11,8 +11,8 @@ import time
 import unittest
 from urllib.parse import quote, unquote, urlsplit
 
-from sleuth_bench.server import World, chromium_args
-from sleuth_bench.yeshan import yeshan
+from arg_bench.server import World, chromium_args
+from arg_bench.yeshan import yeshan
 
 HOST = "yeshanbichu.minis.yoroll.ai"
 BASE = "http://" + HOST + "/"
@@ -25,7 +25,7 @@ SECRETS = ("jgjssl", "19980516", "SACRIFICE", "3315110", "381699200011176789",
 
 class Yeshan(unittest.TestCase):
     def setUp(self):
-        from sleuth_bench.cases import YESHAN_AUDIT, manifest
+        from arg_bench.cases import YESHAN_AUDIT, manifest
         if not all((YESHAN_AUDIT / r["path"]).is_file() for r in manifest("yeshan")["resources"]):
             self.skipTest("Run python3 scripts/fetch_assets.py --case yeshan")
         self.w = World(yeshan(), fast_mode=True)
@@ -49,7 +49,7 @@ class Yeshan(unittest.TestCase):
         return self.http(name + ".html" if name else "").decode()
 
     def api(self, endpoint, *, status=200, **data):
-        body = self.http("__sleuth__/api/" + endpoint, method="POST", status=status,
+        body = self.http("__arg_bench__/api/" + endpoint, method="POST", status=status,
                          data=json.dumps(data).encode(), headers={"Content-Type": "application/json"})
         if status == 200:
             return json.loads(body)
